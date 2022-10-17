@@ -27,8 +27,11 @@ public class PlanCartesien extends JPanel {
 
 	private int nbSegmentsPourApproximer = 80;
 	private Path2D.Double axes, ligneBrisee;
-
-	private TypeFonction fonctionDesiree = TypeFonction.REGULIERE;
+	
+	private double a = 2.4;
+	private double b = 1.1;
+	private double c = 0.8;
+	private int nbRect = 10;
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -112,11 +115,8 @@ public class PlanCartesien extends JPanel {
 	private double evalFonction(double x) {
 		double y;
 
-		if (fonctionDesiree == TypeFonction.REGULIERE) {
-			y = 0.2 * Math.pow(x, 2) + x - 4;
-		} else {
-			y = ((2 * x * x - 2 / (x * x)) / 100);
-		}
+		y = a * Math.sin(x) - b * Math.cos(x) + c * x;
+				
 		return (y);
 	}
 
@@ -147,15 +147,22 @@ public class PlanCartesien extends JPanel {
 		repaint(); // refaire la courbe!
 	}
 
-	/**
-	 * Modifie au besoin laquelle des deux fonctions on veut dessiner
-	 * 
-	 * @param type Indicateur de quelle fonction evaluer (2 choix pour cette
-	 *             application)
-	 */
-	public void setFonctionDesiree(TypeFonction type) {
-		this.fonctionDesiree = type;
-		repaint();
+	
+	public void setA(double a) {
+		this.a = a;
 	}
+	
+	public void setB(double b) {
+		this.b = b;
+	}
+	
+	public void setC(double c) {
+		this.c = c;
+	}
+	
+	public void setNbRect(int nbRect) {
+		this.nbRect = nbRect;
+	}
+	
 
 }// fin classe
