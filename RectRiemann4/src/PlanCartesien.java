@@ -26,8 +26,10 @@ public class PlanCartesien extends JPanel {
 	private double yMax = DEFAUT_Y_MAX;
 
 	private int nbSegmentsPourApproximer = 80;
+
 	private Path2D.Double axes, ligneBrisee, reperes;
-	
+
+	private Path2D.Double gridX, gridY, reperesX, reperesY;
 
 	private double a = 2.4;
 	private double b = 1.1;
@@ -52,15 +54,15 @@ public class PlanCartesien extends JPanel {
 		Graphics2D g2d = (Graphics2D) g;
 		double pixelsParUniteX = getWidth() / (xMax - xMin);
 		double pixelsParUniteY = getHeight() / (yMax - yMin);
-		
+
 		double posTexteX;
 		double posTexteY;
-		
-		
+
 		AffineTransform mat = new AffineTransform();
 
 		creerAxes();
 		creerApproxCourbe();
+		creerGrid();
 
 		// on dessine les axes
 		g2d.setColor(Color.blue);
@@ -73,18 +75,33 @@ public class PlanCartesien extends JPanel {
 
 		g2d.setColor(Color.magenta);
 		g2d.draw(mat.createTransformedShape(ligneBrisee));
+
 		g2d.setColor(Color.black);
-		for (int k=(int)xMin+1; k<(int)(xMax-yMin-1); k++) {
-			posTexteX= (-xMin+k)*pixelsParUniteX;
-			g2d.drawString(k+"", (int)(posTexteX), getHeight()/2);
+		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
+			posTexteX = (-xMin + k) * pixelsParUniteX;
+			g2d.drawString(k + "", (int) (posTexteX), getHeight() / 2);
 		}
-			for (int k=(int)yMin+1; k<(int)(yMax-xMin-1); k++) {
-				posTexteX= (-xMin+k)*pixelsParUniteX;
-				g2d.drawString(-k+"", getWidth()/2 + 1,(int)(posTexteX));
-			}	
-		}// fin paintComponent
+		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
+			posTexteX = (-xMin + k) * pixelsParUniteX;
+			g2d.drawString(-k + "", getWidth() / 2 + 1, (int) (posTexteX));
+		}
+	}// fin paintComponent
 
 	private void taquetsAxes() {
+
+	}// fin paintComponent
+
+	private void creerGrid() {
+		gridX = new Path2D.Double();
+		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
+			gridX.moveTo(xMin, k);
+			gridX.lineTo(xMax, k);
+		}
+		gridY = new Path2D.Double();
+		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
+			gridY.moveTo(k, yMin);
+			gridY.lineTo(k, yMax);
+		}
 
 	}
 
@@ -156,6 +173,7 @@ public class PlanCartesien extends JPanel {
 	 * @param yMin Ordonnee minimale visible
 	 * @param yMax Ordonnee maximale visible
 	 */
+
 	public void recadrer(double xMin, double xMax, double yMin, double yMax) {
 		this.xMin = xMin;
 		this.xMax = xMax;
@@ -166,18 +184,31 @@ public class PlanCartesien extends JPanel {
 
 	public void setA(double a) {
 		this.a = a;
+		repaint();
 	}
 
 	public void setB(double b) {
 		this.b = b;
+		repaint();
 	}
 
 	public void setC(double c) {
 		this.c = c;
+		repaint();
 	}
 
 	public void setNbRect(int nbRect) {
 		this.nbRect = nbRect;
+		repaint();
+	}
+
+	public void reinitialisation() {
+		this.nbRect = 10;
+		this.a = 2.4;
+		this.b = 1.1;
+		this.c = 0.8;
+
+		repaint();
 	}
 
 }// fin classe
