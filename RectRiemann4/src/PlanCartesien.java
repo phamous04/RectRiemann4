@@ -32,6 +32,7 @@ public class PlanCartesien extends JPanel {
 	private double b = 1.1;
 	private double c = 0.8;
 	private int nbRect = 10;
+	
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -49,7 +50,6 @@ public class PlanCartesien extends JPanel {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-
 		double pixelsParUniteX = getWidth() / (xMax - xMin);
 		double pixelsParUniteY = getHeight() / (yMax - yMin);
 		AffineTransform mat = new AffineTransform();
@@ -71,6 +71,7 @@ public class PlanCartesien extends JPanel {
 
 	}// fin paintComponent
 
+	
 	/**
 	 * Creation du Path2D formant les axes
 	 */
@@ -115,8 +116,8 @@ public class PlanCartesien extends JPanel {
 	private double evalFonction(double x) {
 		double y;
 
-		y = a*Math.sin(x) - b*Math.cos(x) + c ;
-				
+		y = a * Math.sin(x) - b * Math.cos(x) + c;
+
 		return (y);
 	}
 
@@ -147,22 +148,20 @@ public class PlanCartesien extends JPanel {
 		repaint(); // refaire la courbe!
 	}
 
-	
 	public void setA(double a) {
 		this.a = a;
 	}
-	
+
 	public void setB(double b) {
 		this.b = b;
 	}
-	
+
 	public void setC(double c) {
 		this.c = c;
 	}
-	
+
 	public void setNbRect(int nbRect) {
 		this.nbRect = nbRect;
 	}
-	
 
 }// fin classe
