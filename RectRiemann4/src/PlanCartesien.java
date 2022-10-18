@@ -26,13 +26,13 @@ public class PlanCartesien extends JPanel {
 	private double yMax = DEFAUT_Y_MAX;
 
 	private int nbSegmentsPourApproximer = 80;
-	private Path2D.Double axes, ligneBrisee;
+	private Path2D.Double axes, ligneBrisee, reperes;
 	
+
 	private double a = 2.4;
 	private double b = 1.1;
 	private double c = 0.8;
 	private int nbRect = 10;
-	
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -52,6 +52,11 @@ public class PlanCartesien extends JPanel {
 		Graphics2D g2d = (Graphics2D) g;
 		double pixelsParUniteX = getWidth() / (xMax - xMin);
 		double pixelsParUniteY = getHeight() / (yMax - yMin);
+		
+		double posTexteX;
+		double posTexteY;
+		
+		
 		AffineTransform mat = new AffineTransform();
 
 		creerAxes();
@@ -68,10 +73,21 @@ public class PlanCartesien extends JPanel {
 
 		g2d.setColor(Color.magenta);
 		g2d.draw(mat.createTransformedShape(ligneBrisee));
+		g2d.setColor(Color.black);
+		for (int k=(int)xMin+1; k<(int)(xMax-yMin-1); k++) {
+			posTexteX= (-xMin+k)*pixelsParUniteX;
+			g2d.drawString(k+"", (int)(posTexteX), getHeight()/2);
+		}
+			for (int k=(int)yMin+1; k<(int)(yMax-xMin-1); k++) {
+				posTexteX= (-xMin+k)*pixelsParUniteX;
+				g2d.drawString(-k+"", getWidth()/2 + 1,(int)(posTexteX));
+			}	
+		}// fin paintComponent
 
-	}// fin paintComponent
+	private void taquetsAxes() {
 
-	
+	}
+
 	/**
 	 * Creation du Path2D formant les axes
 	 */
