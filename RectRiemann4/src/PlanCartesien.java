@@ -75,6 +75,11 @@ public class PlanCartesien extends JPanel {
 
 		g2d.setColor(Color.magenta);
 		g2d.draw(mat.createTransformedShape(ligneBrisee));
+		
+		g2d.setColor(Color.LIGHT_GRAY);
+		g2d.draw(mat.createTransformedShape(gridX));
+		g2d.draw(mat.createTransformedShape(gridY));
+		
 
 		g2d.setColor(Color.black);
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
@@ -87,10 +92,11 @@ public class PlanCartesien extends JPanel {
 		}
 	}// fin paintComponent
 
-	private void taquetsAxes() {
 
-	}// fin paintComponent
 
+	/**
+	 * Creation du Path2D formant la grille
+	 */
 	private void creerGrid() {
 		gridX = new Path2D.Double();
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
