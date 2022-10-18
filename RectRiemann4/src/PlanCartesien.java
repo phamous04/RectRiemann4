@@ -88,7 +88,11 @@ public class PlanCartesien extends JPanel {
 		}
 		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
 			posTexteY = (-xMin + k) * pixelsParUniteY;
+
 			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
+
+			g2d.drawString(-k + "", getWidth() / 2 + 1, (int) (posTexteY));
+
 		}
 	}// fin paintComponent
 
