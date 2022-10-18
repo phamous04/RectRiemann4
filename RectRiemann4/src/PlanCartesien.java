@@ -115,7 +115,7 @@ public class PlanCartesien extends JPanel {
 	private double evalFonction(double x) {
 		double y;
 
-		y = a * Math.sin(x) - b * Math.cos(x) + c * x;
+		y = a*Math.sin(x) - b*Math.cos(x) + c ;
 				
 		return (y);
 	}
