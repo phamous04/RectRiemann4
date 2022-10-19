@@ -104,8 +104,7 @@ public class PlanCartesien extends JPanel {
 
 		for (int i = (int) (xMin); i < (xMax); i++) {
 			hauteur = evalFonction(i);
-
-			rect = new Rectangle2D.Double(i, hauteur, largeur, hauteur);
+			rect = new Rectangle2D.Double(i-largeur/2, hauteur, largeur, hauteur);
 
 		}
 	}
