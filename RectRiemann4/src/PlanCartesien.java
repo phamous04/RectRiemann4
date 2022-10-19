@@ -3,6 +3,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
+import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
 
@@ -28,7 +29,7 @@ public class PlanCartesien extends JPanel {
 	private int nbSegmentsPourApproximer = 80;
 
 	private Path2D.Double axes, ligneBrisee, reperes;
-
+	private Rectangle2D.Double rect;
 	private Path2D.Double gridX, gridY, reperesX, reperesY;
 
 	private double a = 2.4;
@@ -63,7 +64,8 @@ public class PlanCartesien extends JPanel {
 		creerAxes();
 		creerApproxCourbe();
 		creerGrid();
-
+		creerRect();
+		
 		// on dessine les axes
 		g2d.setColor(Color.blue);
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
@@ -75,11 +77,10 @@ public class PlanCartesien extends JPanel {
 
 		g2d.setColor(Color.magenta);
 		g2d.draw(mat.createTransformedShape(ligneBrisee));
-		
+
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
-		
 
 		g2d.setColor(Color.black);
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
@@ -91,11 +92,22 @@ public class PlanCartesien extends JPanel {
 
 			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 
-			g2d.drawString(-k + "", getWidth() / 2 + 1, (int) (posTexteY));
-
 		}
+		g2d.setColor(Color.black);
+		g2d.fill(mat.createTransformedShape(rect));
+		g2d.draw(mat.createTransformedShape(rect));
+
 	}// fin paintComponent
 
+	private void creerRect() {
+		double aire;
+		for (int i = (int) (xMin + nbRect / 2); i < (xMax - i) / nbRect; i++) {
+			evalFonction(i);
+			Rectangle2D.Double rect = new Rectangle2D.Double(0, 0, i, evalFonction(i));
+			aire = ((xMax - i) / nbRect) * i;
+			aire += aire;
+		}
+	}
 
 
 	/**
@@ -213,10 +225,10 @@ public class PlanCartesien extends JPanel {
 	}
 
 	public void reinitialisation() {
-		this.nbRect = 10;
-		this.a = 2.4;
-		this.b = 1.1;
-		this.c = 0.8;
+		setNbRect(10);
+		setA(2.4);
+		setB(1.1);
+		setC(0.8);
 
 		repaint();
 	}
