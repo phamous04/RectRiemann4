@@ -64,10 +64,8 @@ public class PlanCartesien extends JPanel {
 		creerAxes();
 		creerApproxCourbe();
 		creerGrid();
+		creerRect();
 
-		//creerRect();
-
-		
 		// on dessine les axes
 		g2d.setColor(Color.blue);
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
@@ -84,7 +82,6 @@ public class PlanCartesien extends JPanel {
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
 
-		
 		g2d.setColor(Color.black);
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
 			posTexteX = (-xMin + k) * pixelsParUniteX;
@@ -95,30 +92,23 @@ public class PlanCartesien extends JPanel {
 			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 
 		}
-
-	/*	g2d.setColor(Color.black);
-
-		/*g2d.setColor(Color.black);
-
+		g2d.setColor(new Color(0, 0, 0, 100));
 		g2d.fill(mat.createTransformedShape(rect));
-
-		g2d.draw(mat.createTransformedShape(rect)); */
-
+		g2d.draw(mat.createTransformedShape(rect));
 
 	}// fin paintComponent
 
+	private void creerRect() {
+		double largeur = (xMax - xMin) / this.nbRect;
+		double hauteur;
 
-	/*private void creerRect() {
+		for (int i = (int) (xMin); i < (xMax); i++) {
+			hauteur = evalFonction(i);
 
-		double aire;
-		for (int i = (int) (xMin + nbRect / 2); i < (xMax - i) / nbRect; i++) {
-			evalFonction(i);
-			Rectangle2D.Double rect = new Rectangle2D.Double(0, 0, i, evalFonction(i));
-			aire = ((xMax - i) / nbRect) * i;
-			aire += aire;
+			rect = new Rectangle2D.Double(i, hauteur, largeur, hauteur);
+
 		}
 	}
-*/
 
 	/**
 	 * Creation du Path2D formant la grille
@@ -233,27 +223,23 @@ public class PlanCartesien extends JPanel {
 		this.nbRect = nbRect;
 		repaint();
 	}
-	
+
 	public void zoomIn() {
-		this.xMin = xMin+1;
-		this.xMax = xMax-1;
-		this.yMin = yMin+1;
-		this.yMax = yMax-1;
-		
+		this.xMin = xMin + 1;
+		this.xMax = xMax - 1;
+		this.yMin = yMin + 1;
+		this.yMax = yMax - 1;
+
 		repaint();
 	}
-	
+
 	public void zoomOut() {
-		this.xMin = xMin-1;
-		this.xMax = xMax+1;
-		this.yMin = yMin-1;
-		this.yMax = yMax+1;
-		
+		this.xMin = xMin - 1;
+		this.xMax = xMax + 1;
+		this.yMin = yMin - 1;
+		this.yMax = yMax + 1;
+
 		repaint();
 	}
-	
-	
-
-
 
 }// fin classe
