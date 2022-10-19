@@ -64,7 +64,7 @@ public class PlanCartesien extends JPanel {
 		creerAxes();
 		creerApproxCourbe();
 		creerGrid();
-		creerRect();
+		
 		
 		// on dessine les axes
 		g2d.setColor(Color.blue);
@@ -93,13 +93,13 @@ public class PlanCartesien extends JPanel {
 			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 
 		}
-		g2d.setColor(Color.black);
+	/*	g2d.setColor(Color.black);
 		g2d.fill(mat.createTransformedShape(rect));
-		g2d.draw(mat.createTransformedShape(rect));
+		g2d.draw(mat.createTransformedShape(rect)); */
 
 	}// fin paintComponent
 
-	private void creerRect() {
+	/**private void creerRect() {
 		double aire;
 		for (int i = (int) (xMin + nbRect / 2); i < (xMax - i) / nbRect; i++) {
 			evalFonction(i);
