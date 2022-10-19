@@ -16,10 +16,10 @@ import javax.swing.JPanel;
 public class PlanCartesien extends JPanel {
 	private static final long serialVersionUID = 1L;
 
-	private final double DEFAUT_X_MIN = -8;
-	private final double DEFAUT_X_MAX = 8;
-	private final double DEFAUT_Y_MIN = -8;
-	private final double DEFAUT_Y_MAX = 8;
+	private final double DEFAUT_X_MIN = -5;
+	private final double DEFAUT_X_MAX = 5;
+	private final double DEFAUT_Y_MIN = -5;
+	private final double DEFAUT_Y_MAX = 5;
 
 	private double xMin = DEFAUT_X_MIN;
 	private double xMax = DEFAUT_X_MAX;
