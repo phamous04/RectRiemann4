@@ -88,7 +88,7 @@ public class PlanCartesien extends JPanel {
 		}
 		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
 			posTexteY = (-xMin + k) * pixelsParUniteY;
-			g2d.drawString(-k + "", getWidth() / 2 + 1, (int) (posTexteY));
+			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 		}
 	}// fin paintComponent
 
@@ -214,6 +214,24 @@ public class PlanCartesien extends JPanel {
 		this.b = 1.1;
 		this.c = 0.8;
 
+		repaint();
+	}
+	
+	public void zoomIn() {
+		this.xMin = xMin+1;
+		this.xMax = xMax-1;
+		this.yMin = yMin+1;
+		this.yMax = yMax-1;
+		
+		repaint();
+	}
+	
+	public void zoomOut() {
+		this.xMin = xMin-1;
+		this.xMax = xMax+1;
+		this.yMin = yMin-1;
+		this.yMax = yMax+1;
+		
 		repaint();
 	}
 
