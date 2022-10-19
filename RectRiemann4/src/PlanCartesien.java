@@ -233,15 +233,6 @@ public class PlanCartesien extends JPanel {
 		this.nbRect = nbRect;
 		repaint();
 	}
-
-	public void reinitialisation() {
-		setNbRect(10);
-		setA(2.4);
-		setB(1.1);
-		setC(0.8);
-
-		repaint();
-	}
 	
 	public void zoomIn() {
 		this.xMin = xMin+1;
