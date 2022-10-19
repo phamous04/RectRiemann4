@@ -84,6 +84,7 @@ public class PlanCartesien extends JPanel {
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
 
+		
 		g2d.setColor(Color.black);
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
 			posTexteX = (-xMin + k) * pixelsParUniteX;
@@ -91,7 +92,6 @@ public class PlanCartesien extends JPanel {
 		}
 		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
 			posTexteY = (-xMin + k) * pixelsParUniteY;
-
 			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 
 		}
@@ -251,5 +251,9 @@ public class PlanCartesien extends JPanel {
 		
 		repaint();
 	}
+	
+	
+
+
 
 }// fin classe
