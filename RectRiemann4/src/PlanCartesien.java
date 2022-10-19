@@ -232,5 +232,23 @@ public class PlanCartesien extends JPanel {
 
 		repaint();
 	}
+	
+	public void zoomIn() {
+		this.xMin = xMin+1;
+		this.xMax = xMax-1;
+		this.yMin = yMin+1;
+		this.yMax = yMax-1;
+		
+		repaint();
+	}
+	
+	public void zoomOut() {
+		this.xMin = xMin-1;
+		this.xMax = xMax+1;
+		this.yMin = yMin-1;
+		this.yMax = yMax+1;
+		
+		repaint();
+	}
 
 }// fin classe
