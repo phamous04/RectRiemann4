@@ -60,16 +60,17 @@ public class PlanCartesien extends JPanel {
 		AffineTransform mat = new AffineTransform();
 		pixelsParUniteX = getWidth() / (xMax - xMin);
 		pixelsParUniteY = getHeight() / (yMax - yMin);
-		creerAxes();
-		creerApproxCourbe();
-		creerGrid();
-		creerRect();
-		creerNombreRepere(g2d);
-		// on dessine les axes
-		g2d.setColor(Color.blue);
+
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
 		mat.translate(-xMin, yMax);
 		mat.scale(1, -1);
+
+		creerAxes();
+		creerApproxCourbe();
+		creerGrid();
+		creerNombreRepere(g2d);
+		// on dessine les axes
+		g2d.setColor(Color.blue);
 		g2d.draw(mat.createTransformedShape(axes));
 
 		// on dessine la courbe
@@ -80,21 +81,26 @@ public class PlanCartesien extends JPanel {
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
-
-		g2d.setColor(new Color(0, 0, 0, 100));
-		g2d.fill(mat.createTransformedShape(rect));
-		g2d.draw(mat.createTransformedShape(rect));
+		
+		
+		g2d.setColor(Color.black);
+		creerRect(g2d, mat);
 
 	}// fin paintComponent
 
-	private void creerRect() {
+	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
 
-		for (int i = (int) (xMin); i < (xMax); i++) {
+		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
 			hauteur = evalFonction(i);
-			rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
-
+			if (hauteur > 0) {
+				rect = new Rectangle2D.Double(i - largeur / 2, 0, largeur, hauteur);
+				g2d.draw(mat.createTransformedShape(rect));
+			} else {
+				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, -hauteur);
+				g2d.draw(mat.createTransformedShape(rect));
+			}
 		}
 	}
 
