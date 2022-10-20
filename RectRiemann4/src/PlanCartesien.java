@@ -39,6 +39,9 @@ public class PlanCartesien extends JPanel {
 
 	private double pixelsParUniteX;
 	private double pixelsParUniteY;
+	
+	private double aireGeo;
+	private double aireAlge;
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -83,10 +86,45 @@ public class PlanCartesien extends JPanel {
 		g2d.draw(mat.createTransformedShape(gridY));
 		
 		
-		g2d.setColor(Color.black);
+		g2d.setColor(new Color(0, 0, 0, 100));
 		creerRect(g2d, mat);
+		
+		
+		g2d.setColor(Color.black);
+		aireGeo();
+		String aireG = String.format("%.3f", aireGeo);
+		g2d.drawString("Aire géométrique : "+ aireG + " u^2", 0, getHeight() - 50);
+		
+		aireAlge();
+		String aireA = String.format("%.3f", aireAlge);
+		g2d.drawString("Aire algébrique : "+ aireA + " u^2", 0, getHeight() - 35);
+		
+		double diff = aireGeo - aireAlge;
+		String diffe = String.format("%.3f", diff);
+		g2d.drawString("Différence : "+ diffe + " u^2", 0, getHeight() - 20);
+		
+		double pourcentage = diff / aireAlge;
+		String pourc = String.format("%.3f", pourcentage);
+		g2d.drawString("Pourcentage : "+ pourc + " %", 0, getHeight() - 5);
 
 	}// fin paintComponent
+
+	private void aireAlge() {
+		for(int i = (int) xMin; i < xMax; i++) {
+		aireAlge = this.a * Math.sin(i) - this.b * Math.cos(i) + this.c * i;
+		}
+	}
+	
+	private void aireGeo() {
+		double largeur = (xMax - xMin) / this.nbRect;
+		double hauteur;
+
+		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
+			hauteur = evalFonction(i);
+			aireGeo += largeur * hauteur;
+
+		}
+	}
 
 	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
@@ -96,9 +134,11 @@ public class PlanCartesien extends JPanel {
 			hauteur = evalFonction(i);
 			if (hauteur > 0) {
 				rect = new Rectangle2D.Double(i - largeur / 2, 0, largeur, hauteur);
+				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			} else {
 				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, -hauteur);
+				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			}
 		}
@@ -258,5 +298,34 @@ public class PlanCartesien extends JPanel {
 
 		repaint();
 	}
+	
+	public void deplacementD() {
+		this.xMax = xMax + 1;
+		this.xMin = xMin + 1;
+		
+		repaint();
+	}
+	
+	public void deplacementG() {
+		this.xMax = xMax - 1;
+		this.xMin = xMin - 1;
+		
+		repaint();
+	}
+	
+	public void deplacementH() {
+		this.yMax = yMax + 1;
+		this.yMin = yMin + 1;
+		
+		repaint();
+	}
+	
+	public void deplacementB() {
+		this.yMax = yMax - 1;
+		this.yMin = yMin - 1;
+		
+		repaint();
+	}
+	
 
 }// fin classe
