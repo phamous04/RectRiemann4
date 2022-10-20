@@ -28,14 +28,17 @@ public class PlanCartesien extends JPanel {
 
 	private int nbSegmentsPourApproximer = 80;
 
-	private Path2D.Double axes, ligneBrisee, reperes;
+	private Path2D.Double axes, ligneBrisee, nbReperes;
 	private Rectangle2D.Double rect;
-	private Path2D.Double gridX, gridY, reperesX, reperesY;
+	private Path2D.Double gridX, gridY;
 
 	private double a = 2.4;
 	private double b = 1.1;
 	private double c = 0.8;
 	private int nbRect = 10;
+
+	private double pixelsParUniteX;
+	private double pixelsParUniteY;
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -53,19 +56,15 @@ public class PlanCartesien extends JPanel {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-		double pixelsParUniteX = getWidth() / (xMax - xMin);
-		double pixelsParUniteY = getHeight() / (yMax - yMin);
-
-		double posTexteX;
-		double posTexteY;
 
 		AffineTransform mat = new AffineTransform();
-
+		pixelsParUniteX = getWidth() / (xMax - xMin);
+		pixelsParUniteY = getHeight() / (yMax - yMin);
 		creerAxes();
 		creerApproxCourbe();
 		creerGrid();
 		creerRect();
-
+		creerNombreRepere(g2d);
 		// on dessine les axes
 		g2d.setColor(Color.blue);
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
@@ -82,16 +81,6 @@ public class PlanCartesien extends JPanel {
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
 
-		g2d.setColor(Color.black);
-		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
-			posTexteX = (-xMin + k) * pixelsParUniteX;
-			g2d.drawString(k + "", (int) (posTexteX), getHeight() / 2);
-		}
-		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
-			posTexteY = (-xMin + k) * pixelsParUniteY;
-			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
-
-		}
 		g2d.setColor(new Color(0, 0, 0, 100));
 		g2d.fill(mat.createTransformedShape(rect));
 		g2d.draw(mat.createTransformedShape(rect));
@@ -104,7 +93,23 @@ public class PlanCartesien extends JPanel {
 
 		for (int i = (int) (xMin); i < (xMax); i++) {
 			hauteur = evalFonction(i);
-			rect = new Rectangle2D.Double(i-largeur/2, hauteur, largeur, hauteur);
+			rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
+
+		}
+	}
+
+	private void creerNombreRepere(Graphics g) {
+		Graphics2D g2d = (Graphics2D) g;
+		g2d.setColor(Color.black);
+		double posTexteX;
+		double posTexteY;
+		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
+			posTexteX = (-xMin + k) * pixelsParUniteX;
+			g2d.drawString(k + "", (int) (posTexteX), getHeight() / 2);
+		}
+		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
+			posTexteY = (-xMin + k) * pixelsParUniteY;
+			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
 
 		}
 	}
@@ -220,6 +225,13 @@ public class PlanCartesien extends JPanel {
 
 	public void setNbRect(int nbRect) {
 		this.nbRect = nbRect;
+		repaint();
+	}
+
+	public void setABC(double a, double b, double c) {
+		this.a = a;
+		this.b = b;
+		this.c = c;
 		repaint();
 	}
 
