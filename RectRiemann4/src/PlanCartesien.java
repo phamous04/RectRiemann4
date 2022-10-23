@@ -42,6 +42,8 @@ public class PlanCartesien extends JPanel {
 	
 	private double aireGeo;
 	private double aireAlge;
+	
+	private boolean rectVisible = true;
 
 	/**
 	 * Constructeur qui crée le composant et fixe la couleur de fond
@@ -85,10 +87,10 @@ public class PlanCartesien extends JPanel {
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
 		
-		
 		g2d.setColor(new Color(0, 0, 0, 100));
+		if(rectVisible == true) {
 		creerRect(g2d, mat);
-		
+		}
 		
 		g2d.setColor(Color.black);
 		aireGeo();
@@ -141,6 +143,7 @@ public class PlanCartesien extends JPanel {
 				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			}
+			aireGeo += largeur * hauteur;
 		}
 	}
 
@@ -165,14 +168,14 @@ public class PlanCartesien extends JPanel {
 	 */
 	private void creerGrid() {
 		gridX = new Path2D.Double();
-		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
-			gridX.moveTo(xMin, k);
-			gridX.lineTo(xMax, k);
+		for (int k = (int) xMin + 1; k < (int) (this.xMax - this.yMin - 1); k++) {
+			gridX.moveTo(this.xMin, k);
+			gridX.lineTo(this.xMax, k);
 		}
 		gridY = new Path2D.Double();
-		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
-			gridY.moveTo(k, yMin);
-			gridY.lineTo(k, yMax);
+		for (int k = (int) yMin + 1; k < (int) (this.yMax - this.xMin - 1); k++) {
+			gridY.moveTo(k, this.yMin);
+			gridY.lineTo(k, this.yMax);
 		}
 
 	}
@@ -282,11 +285,12 @@ public class PlanCartesien extends JPanel {
 	}
 
 	public void zoomIn() {
+		if(xMax > 1) {
 		this.xMin = xMin + 1;
 		this.xMax = xMax - 1;
 		this.yMin = yMin + 1;
 		this.yMax = yMax - 1;
-
+		}
 		repaint();
 	}
 
@@ -323,6 +327,12 @@ public class PlanCartesien extends JPanel {
 	public void deplacementB() {
 		this.yMax = yMax - 1;
 		this.yMin = yMin - 1;
+		
+		repaint();
+	}
+	
+	public void setRectVisible(boolean rectVisible) {
+		this.rectVisible = rectVisible;
 		
 		repaint();
 	}
