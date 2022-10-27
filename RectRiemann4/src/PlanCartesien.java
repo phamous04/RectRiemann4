@@ -71,8 +71,15 @@ public class PlanCartesien extends JPanel {
 		mat.scale(1, -1);
 
 		creerAxes();
-		creerApproxCourbe();
 		creerGrid();
+		creerApproxCourbe();
+		
+
+		g2d.setColor(Color.lightGray);
+		g2d.draw(mat.createTransformedShape(gridX));
+		g2d.draw(mat.createTransformedShape(gridY));
+
+		g2d.setColor(Color.black);
 		creerNombreRepere(g2d);
 		// on dessine les axes
 		g2d.setColor(Color.blue);
@@ -83,55 +90,56 @@ public class PlanCartesien extends JPanel {
 		g2d.setColor(Color.magenta);
 		g2d.draw(mat.createTransformedShape(ligneBrisee));
 
-		g2d.setColor(Color.lightGray);
-		g2d.draw(mat.createTransformedShape(gridX));
-		g2d.draw(mat.createTransformedShape(gridY));
-
 		g2d.setColor(new Color(0, 0, 0, 100));
-		if (rectVisible == true) {
+		if (rectVisible) {
 			creerRect(g2d, mat);
 		}
 
 		g2d.setColor(Color.black);
-		
+
+		aireGeo();
 		String aireG = String.format("%.3f", aireGeo);
-		g2d.drawString("Aire géométrique : " + aireG + " u^2", 0, getHeight() - 50);
+		g2d.drawString("Aire géométrique : " + aireG + " u\u00b2", 0, getHeight() - 50);
 
 		aireAlge();
 		String aireA = String.format("%.3f", aireAlge);
-		g2d.drawString("Aire algébrique : " + aireA + " u^2", 0, getHeight() - 35);
+		g2d.drawString("Aire algébrique : " + aireA + " u\u00b2", 0, getHeight() - 35);
 
 		double diff = aireGeo - aireAlge;
 		String diffe = String.format("%.3f", diff);
-		g2d.drawString("Différence : " + diffe + " u^2", 0, getHeight() - 20);
+		g2d.drawString("Différence : " + diffe + " u\u00b2", 0, getHeight() - 20);
 
-		double pourcentage = diff / aireAlge;
+		double pourcentage = (diff / aireAlge) * 100.0;
 		String pourc = String.format("%.3f", pourcentage);
 		g2d.drawString("Pourcentage : " + pourc + " %", 0, getHeight() - 5);
 
 	}// fin paintComponent
 
 	private void aireAlge() {
-		for (int i = (int) xMin; i < xMax; i++) {
-			aireAlge = this.a * Math.sin(i) - this.b * Math.cos(i) + this.c * i;
-
-		}
+		aireAlge = 0;
+		double aireBorneA, aireBorneB;
+		aireBorneB = this.a * Math.sin(xMax) - this.b * Math.cos(xMax) + this.c * xMax;
+		aireBorneA = this.a * Math.sin(xMin) - this.b * Math.cos(xMin) + this.c * xMin;
+		aireAlge = aireBorneB - aireBorneA;
 	}
 
-/*	private void aireGeo() {
+	private void aireGeo() {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
-
-		if (this.nbRect == 0 || this.rectVisible == false) {
+		aireGeo = 0;
+		double aireUnRect;
+		
+		if(rectVisible) {
+		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
+			hauteur = evalFonction(i);
+			aireUnRect = (hauteur * largeur);
+			aireGeo += aireUnRect;
+		} 
+			
+		}else {
 			aireGeo = 0;
-		} else {
-			for (double i = (xMin + largeur / 2); i < (xMax); i +=largeur) {
-				hauteur = evalFonction(i);
-				aireGeo = largeur * hauteur;
-				
-			}
 		}
-	}*/
+	}
 
 	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
@@ -143,14 +151,11 @@ public class PlanCartesien extends JPanel {
 				rect = new Rectangle2D.Double(i - largeur / 2, 0, largeur, hauteur);
 				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
-				aireGeo = hauteur * largeur;
 			} else {
 				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, -hauteur);
 				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
-				aireGeo = hauteur * largeur;
 			}
-			aireGeo += aireGeo;
 		}
 	}
 
@@ -159,13 +164,25 @@ public class PlanCartesien extends JPanel {
 		g2d.setColor(Color.black);
 		double posTexteX;
 		double posTexteY;
+		double petitAjustX, petitAjustY;
+		
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
+			if(k >= 0) {
+			petitAjustX = 3;
+			}else {
+				petitAjustX = 6;
+			}
 			posTexteX = (-xMin + k) * pixelsParUniteX;
-			g2d.drawString(k + "", (int) (posTexteX), getHeight() / 2);
+			g2d.drawString(k + "", (int) (posTexteX - petitAjustX), (int) (yMax * pixelsParUniteY));
 		}
 		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
-			posTexteY = (-xMin + k) * pixelsParUniteY;
-			g2d.drawString(-k + "", getWidth() / 2, (int) (posTexteY));
+			if(k >= 0) {
+			petitAjustY = 3;
+			} else {
+				petitAjustY = 6;
+			}
+			posTexteY = (yMax - k) * pixelsParUniteY;
+			g2d.drawString(k + "", (int) ((-xMin * pixelsParUniteX) - petitAjustY), (int) (posTexteY));
 
 		}
 	}
@@ -175,14 +192,14 @@ public class PlanCartesien extends JPanel {
 	 */
 	private void creerGrid() {
 		gridX = new Path2D.Double();
-		for (int k = (int) xMin + 1; k < (int) (this.xMax - this.yMin - 1); k++) {
-			gridX.moveTo(this.xMin, k);
-			gridX.lineTo(this.xMax, k);
+		for (int k = (int) xMin; k < (int) xMax; k++) {
+			gridX.moveTo(k, yMin);
+			gridX.lineTo(k, yMax);
 		}
 		gridY = new Path2D.Double();
-		for (int k = (int) yMin + 1; k < (int) (this.yMax - this.xMin - 1); k++) {
-			gridY.moveTo(k, this.yMin);
-			gridY.lineTo(k, this.yMax);
+		for (int k = (int) yMin; k < (int) yMax; k++) {
+			gridY.moveTo(xMin, k);
+			gridY.lineTo(xMax, k);
 		}
 
 	}
@@ -231,7 +248,7 @@ public class PlanCartesien extends JPanel {
 	private double evalFonction(double x) {
 		double y;
 
-		y = a * Math.sin(x) - b * Math.cos(x) + c;
+		y = a * Math.cos(x) + b * Math.sin(x) + c;
 
 		return (y);
 	}
@@ -286,47 +303,37 @@ public class PlanCartesien extends JPanel {
 
 	public void zoomIn() {
 		if (xMax - xMin > 2) {
-			this.xMin = xMin + 1;
-			this.xMax = xMax - 1;
-			this.yMin = yMin + 1;
-			this.yMax = yMax - 1;
+			recadrer(xMin + 1, xMax - 1, yMin + 1, yMax - 1);
 		}
 		repaint();
 	}
 
 	public void zoomOut() {
-		this.xMin = xMin - 1;
-		this.xMax = xMax + 1;
-		this.yMin = yMin - 1;
-		this.yMax = yMax + 1;
+		recadrer(xMin - 1, xMax + 1, yMin - 1, yMax + 1);
 
 		repaint();
 	}
 
 	public void deplacementD() {
-		this.xMax = xMax + 1;
-		this.xMin = xMin + 1;
+		recadrer(xMin + 1, xMax + 1, yMin, yMax);
 
 		repaint();
 	}
 
 	public void deplacementG() {
-		this.xMax = xMax - 1;
-		this.xMin = xMin - 1;
+		recadrer(xMin - 1, xMax - 1, yMin, yMax);
 
 		repaint();
 	}
 
 	public void deplacementH() {
-		this.yMax = yMax + 1;
-		this.yMin = yMin + 1;
+		recadrer(xMin, xMax, yMin + 1, yMax + 1);
 
 		repaint();
 	}
 
 	public void deplacementB() {
-		this.yMax = yMax - 1;
-		this.yMin = yMin - 1;
+		recadrer(xMin, xMax, yMin - 1, yMax - 1);
 
 		repaint();
 	}
