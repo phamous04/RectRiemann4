@@ -12,6 +12,7 @@ import javax.swing.JPanel;
  * Il est possible de recadrer la portion visible de la fonction.
  *
  * @author Tin Pham
+ * @author Michel Vuu
  */
 public class PlanCartesien extends JPanel {
 	private static final long serialVersionUID = 1L;
@@ -28,7 +29,7 @@ public class PlanCartesien extends JPanel {
 
 	private int nbSegmentsPourApproximer = 80;
 
-	private Path2D.Double axes, ligneBrisee, nbReperes;
+	private Path2D.Double axes, ligneBrisee;
 	private Rectangle2D.Double rect;
 	private Path2D.Double gridX, gridY;
 
@@ -114,14 +115,20 @@ public class PlanCartesien extends JPanel {
 
 	}// fin paintComponent
 
+	/**
+	 * Methode aireAlge() calcule l'aire par l'integrale, donc F(b) - F(a) = aire
+	 * algebrique.
+	 */
+	// Huu Tin Pham
 	private void aireAlge() {
 		aireAlge = 0;
 		double aireBorneA, aireBorneB;
 		aireBorneB = this.a * Math.sin(xMax) - this.b * Math.cos(xMax) + this.c * xMax;
 		aireBorneA = this.a * Math.sin(xMin) - this.b * Math.cos(xMin) + this.c * xMin;
 		aireAlge = aireBorneB - aireBorneA;
-	}
+	}// fin methode
 
+	// Huu Tin Pham
 	private void aireGeo() {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
@@ -138,8 +145,15 @@ public class PlanCartesien extends JPanel {
 		} else {
 			aireGeo = 0;
 		}
-	}
+	}// fin methode
 
+	/**
+	 * Cette methode va creer les rectangles en-dessous de la courbe
+	 * 
+	 * @param g2d Le contexte graphique en 2D
+	 * @param mat La matrice où les transformations sont effectuees
+	 */
+	// Huu Tin Pham
 	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
@@ -156,8 +170,14 @@ public class PlanCartesien extends JPanel {
 				g2d.draw(mat.createTransformedShape(rect));
 			}
 		}
-	}
+	}// fin methode
 
+	/**
+	 * Creation des nombres-reperes qui s'afficheront dans le graphique
+	 * 
+	 * @param g Le contexte graphique
+	 */
+	// Michel Vuu
 	private void creerNombreRepere(Graphics g) {
 		Graphics2D g2d = (Graphics2D) g;
 		g2d.setColor(Color.black);
@@ -184,11 +204,12 @@ public class PlanCartesien extends JPanel {
 			g2d.drawString(k + "", (int) ((-xMin * pixelsParUniteX) - petitAjustY), (int) (posTexteY));
 
 		}
-	}
+	}// fin methode
 
 	/**
 	 * Creation du Path2D formant la grille
 	 */
+	// Michel Vuu
 	private void creerGrid() {
 		gridX = new Path2D.Double();
 		for (int k = (int) xMin; k < (int) xMax; k++) {
@@ -201,7 +222,7 @@ public class PlanCartesien extends JPanel {
 			gridY.lineTo(xMax, k);
 		}
 
-	}
+	}// fin methode
 
 	/**
 	 * Creation du Path2D formant les axes
@@ -280,26 +301,54 @@ public class PlanCartesien extends JPanel {
 		repaint(); // refaire la courbe!
 	}
 
+	/**
+	 * Modifie la valeur du coefficient a
+	 * 
+	 * @param a Le coefficient a de la fonction
+	 */
+	// Michel Vuu
 	public void setA(double a) {
 		this.a = a;
 		repaint();
 	}
 
+	/**
+	 * Modifie la valeur du coefficient b
+	 * 
+	 * @param b La valeur b de la fonction
+	 */
+	// Michel Vuu
 	public void setB(double b) {
 		this.b = b;
 		repaint();
 	}
 
+	/**
+	 * Modifie la valeur du coefficient c
+	 * 
+	 * @param c La valeur c de la fonction
+	 */
+	// Michel Vuu
 	public void setC(double c) {
 		this.c = c;
 		repaint();
 	}
 
+	/**
+	 * Modifie le nombre de rectangles qui s'afficheront sous la courbe
+	 * 
+	 * @param nbRect Le nombre de rectangles sous la fonction
+	 */
+	// Michel Vuu
 	public void setNbRect(int nbRect) {
 		this.nbRect = nbRect;
 		repaint();
 	}
 
+	/**
+	 * Agrandi la section visible du plan
+	 */
+	// Huu Tin Pham
 	public void zoomIn() {
 		if (xMax - xMin > 2) {
 			recadrer(xMin + 1, xMax - 1, yMin + 1, yMax - 1);
@@ -307,36 +356,64 @@ public class PlanCartesien extends JPanel {
 		repaint();
 	}
 
+	/**
+	 * Retreci la section visible du plan
+	 */
+	// Huu Tin Pham
 	public void zoomOut() {
 		recadrer(xMin - 1, xMax + 1, yMin - 1, yMax + 1);
 
 		repaint();
 	}
 
+	/**
+	 * Deplace la section visible vers la droite
+	 */
+	// Michel Vuu
 	public void deplacementD() {
 		recadrer(xMin + 1, xMax + 1, yMin, yMax);
 
 		repaint();
 	}
 
+	/**
+	 * Deplace la section visible vers la gauche
+	 */
+	// Michel Vuu
 	public void deplacementG() {
 		recadrer(xMin - 1, xMax - 1, yMin, yMax);
 
 		repaint();
 	}
 
+	/**
+	 * Deplace la section visible vers le haut
+	 */
+	// Michel Vuu
 	public void deplacementH() {
 		recadrer(xMin, xMax, yMin + 1, yMax + 1);
 
 		repaint();
 	}
 
+	/**
+	 * Deplace la section visible vers le bas
+	 */
+	// Michel Vuu
 	public void deplacementB() {
 		recadrer(xMin, xMax, yMin - 1, yMax - 1);
 
 		repaint();
 	}
 
+	/**
+	 * Controle la visibilite des rectangles sous la courbe. Si l'utilisateur coche
+	 * la case, les rectangles s'afficheront, sinon si la case n'est pas cochee, les
+	 * rectangles ne s'afficheront pas
+	 * 
+	 * @param rectVisible La visibilite des rectangles
+	 */
+	// Huu Tin Pham
 	public void setRectVisible(boolean rectVisible) {
 		this.rectVisible = rectVisible;
 
