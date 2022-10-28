@@ -15,39 +15,57 @@ import javax.swing.JPanel;
  * @author Michel Vuu
  */
 public class PlanCartesien extends JPanel {
+	/** numero d'identification pour la serialisation */
 	private static final long serialVersionUID = 1L;
 
+	/** Valeur de default de x minimum */
 	private final double DEFAUT_X_MIN = -5;
+	/** Valeur de default de x maximum */
 	private final double DEFAUT_X_MAX = 5;
+	/** Valeur de default de y minimum */
 	private final double DEFAUT_Y_MIN = -5;
+	/** Valeur de default de y maximum */
 	private final double DEFAUT_Y_MAX = 5;
 
+	/** Valeur de xMin */
 	private double xMin = DEFAUT_X_MIN;
+	/** Valeur de xMax */
 	private double xMax = DEFAUT_X_MAX;
+	/** Valeur de yMin */
 	private double yMin = DEFAUT_Y_MIN;
+	/** Valeur de yMax */
 	private double yMax = DEFAUT_Y_MAX;
-
+	/** Valeur du nombres de segments pour approximer */
 	private int nbSegmentsPourApproximer = 80;
 
+	/** Declaration des axes et ligne brisee */
 	private Path2D.Double axes, ligneBrisee;
+	/** Declaration du rectangle */
 	private Rectangle2D.Double rect;
+	/** Declaration de la grille en x et la grille en y */
 	private Path2D.Double gridX, gridY;
 
+	/** Valeur intial du coefficient a */
 	private double a = 2.4;
+	/** Valeur intial du coefficient b */
 	private double b = 1.1;
+	/** Valeur intial du coefficient c */
 	private double c = 0.8;
+	/** Valeur intial du nombre de rectangles */
 	private int nbRect = 10;
 
 	private double pixelsParUniteX;
+	/** */
 	private double pixelsParUniteY;
-
+	/** Declaration de aire geometrique */
 	private double aireGeo;
+	/** Declaration de aire algebrique */
 	private double aireAlge;
-
+	/** Controle la visibilite des rectangles */
 	private boolean rectVisible = true;
 
 	/**
-	 * Constructeur qui crée le composant et fixe la couleur de fond
+	 * Constructeur qui cree le composant et fixe la couleur de fond
 	 */
 	public PlanCartesien() {
 		setBackground(Color.white);
