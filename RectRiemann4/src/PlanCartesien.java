@@ -73,7 +73,6 @@ public class PlanCartesien extends JPanel {
 		creerAxes();
 		creerGrid();
 		creerApproxCourbe();
-		
 
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
@@ -128,15 +127,15 @@ public class PlanCartesien extends JPanel {
 		double hauteur;
 		aireGeo = 0;
 		double aireUnRect;
-		
-		if(rectVisible) {
-		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
-			hauteur = evalFonction(i);
-			aireUnRect = (hauteur * largeur);
-			aireGeo += aireUnRect;
-		} 
-			
-		}else {
+
+		if (rectVisible) {
+			for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
+				hauteur = evalFonction(i);
+				aireUnRect = (hauteur * largeur);
+				aireGeo += aireUnRect;
+			}
+
+		} else {
 			aireGeo = 0;
 		}
 	}
@@ -165,19 +164,19 @@ public class PlanCartesien extends JPanel {
 		double posTexteX;
 		double posTexteY;
 		double petitAjustX, petitAjustY;
-		
+
 		for (int k = (int) xMin + 1; k < (int) (xMax - yMin - 1); k++) {
-			if(k >= 0) {
-			petitAjustX = 3;
-			}else {
+			if (k >= 0) {
+				petitAjustX = 3;
+			} else {
 				petitAjustX = 6;
 			}
 			posTexteX = (-xMin + k) * pixelsParUniteX;
 			g2d.drawString(k + "", (int) (posTexteX - petitAjustX), (int) (yMax * pixelsParUniteY));
 		}
 		for (int k = (int) yMin + 1; k < (int) (yMax - xMin - 1); k++) {
-			if(k >= 0) {
-			petitAjustY = 3;
+			if (k >= 0) {
+				petitAjustY = 3;
 			} else {
 				petitAjustY = 6;
 			}
