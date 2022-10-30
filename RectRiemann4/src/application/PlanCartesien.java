@@ -1,4 +1,5 @@
 ﻿package application;
+
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -39,12 +40,16 @@ public class PlanCartesien extends JPanel {
 	/** Valeur du nombres de segments pour approximer */
 	private int nbSegmentsPourApproximer = 80;
 
-	/** Declaration des axes et ligne brisee */
-	private Path2D.Double axes, ligneBrisee;
+	/** Declaration des axes */
+	private Path2D.Double axes;
+	/** Declaration de la ligne brisee */
+	private Path2D.Double ligneBrisee;
 	/** Declaration du rectangle */
 	private Rectangle2D.Double rect;
 	/** Declaration de la grille en x et la grille en y */
-	private Path2D.Double gridX, gridY;
+	private Path2D.Double gridX;
+	/** Declaration de la grille en y */
+	private Path2D.Double gridY;
 
 	/** Valeur intial du coefficient a */
 	private double a = 2.4;
